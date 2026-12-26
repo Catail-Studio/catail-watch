@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catail NearRoom</title>
+<meta name="description" content="Oda aç, linki gönder, videoyu aynı anda birlikte izleyin.">
+<meta property="og:title" content="Koltuğun hazır, gel birlikte izleyelim">
+<meta property="og:description" content="Linke dokun ve odaya gir.">
+<meta name="theme-color" content="#4a0d20">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<main id="home">
+  <svg class="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9d7a"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9a8" stop-opacity=".34"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2446b"/><stop offset="1" stop-color="#8d1a3c"/></linearGradient>
+      <clipPath id="scr"><rect x="250" y="40" width="700" height="370" rx="10"/></clipPath>
+    </defs>
+    <path d="M0 0h150q30 330-40 760H0zM1200 0h-150q-30 330 40 760h110z" fill="#6d1530"/>
+    <path d="M50 0q24 360-22 760h34Q122 330 92 0zM1150 0q-24 360 22 760h-34Q1078 330 1108 0z" fill="#560f26"/>
+    <path d="M250 410h700l50 350H200z" fill="url(#beam)"/>
+    <g clip-path="url(#scr)">
+      <rect x="250" y="40" width="700" height="370" fill="url(#sky)"/>
+      <circle cx="600" cy="250" r="74" fill="#fff3df"/>
+      <path d="M250 300q120-70 230-14t230-20 240 10v140H250z" fill="#e8708a"/>
+      <path d="M250 350q170-60 350-10t350-16v90H250z" fill="#a52c55"/>
+    </g>
+    <g id="row">
+      <path d="M300 760V590q0-86 86-86h84q86 0 86 86v170z" fill="url(#seat)"/>
+      <path d="M300 590q0-86 86-86h84q86 0 86 86" fill="none" stroke="#ff9db0" stroke-width="5"/>
+      <path d="M644 760V590q0-86 86-86h84q86 0 86 86v170z" fill="url(#seat)"/>
+      <path d="M644 590q0-86 86-86h84q86 0 86 86" fill="none" stroke="#ff9db0" stroke-width="5"/>
+      <path d="M280 760v-90q0-22 22-22t22 22v90zM576 760v-90q0-22 24-22t24 22v90zM876 760v-90q0-22 22-22t22 22v90z" fill="#5c1029"/>
+    </g>
+    <g fill="#2a0713">
+      <path d="M372 520q0-74 56-74t56 74v30H372z"/><circle cx="428" cy="430" r="50"/><path d="M382 414l4-58 38 28zM474 414l-4-58-38 28z"/>
+      <path d="M716 520q0-74 56-74t56 74v30H716z"/><circle cx="772" cy="436" r="47"/><path d="M729 420l4-56 36 28zM815 420l-4-56-36 28z"/>
+    </g>
+  </svg>
+  <section class="pitch">
+    <p class="brand">Catail NearRoom</p>
+    <h1 id="homeTitle">Aynı filme, aynı anda bakın</h1>
+    <p id="homeText">Oda aç, linki gönder. Siz WhatsApp'ta konuşurken video burada akıcı oynasın.</p>
+    <form id="door">
+      <label for="name">Adın</label>
+      <input id="name" maxlength="24" autocomplete="nickname" placeholder="İsteğe bağlı">
+      <button id="enter" class="main">Oda aç</button>
+    </form>
+    <p id="homeError" class="error" role="alert"></p>
+  </section>
+</main>
+
+<main id="room" hidden>
+  <header>
+    <a class="brand" href="/">Catail NearRoom</a>
+    <button id="peopleButton" class="quiet">Yalnızsın</button>
+    <button id="mic">Mikrofon</button>
+    <button id="cam">Kamera</button>
+    <button id="chatButton">Sohbet</button>
+    <button id="inviteButton" class="main">Davet et</button>
+  </header>
+
+  <div id="middle">
+  <section id="stage">
+    <video id="video" playsinline hidden></video>
+    <div id="yt" hidden></div>
+
+    <div id="pick">
+      <h2>Ne izliyoruz?</h2>
+      <div class="ways">
+        <div class="way">
+          <h3>Ekranımı paylaş</h3>
+          <p id="screenHelp">Açılan pencerede <b>Sekme</b>yi seç ve videonun sekmesini işaretle. Ses de böyle gider.</p>
+          <button id="shareScreen" class="main">Ekran paylaş</button>
+        </div>
+        <form class="way" id="linkForm">
+          <h3>Link ile izle</h3>
+          <p>YouTube ya da doğrudan video linki (mp4, m3u8). Kasma ihtimali en düşük yol budur.</p>
+          <label for="link" class="sr">Video linki</label>
+          <input id="link" type="url" placeholder="https://youtube.com/watch?v=…" autocomplete="off" required>
+          <button class="main">Birlikte aç</button>
+        </form>
+        <div class="way">
+          <h3>Bilgisayarımdaki video</h3>
+          <p>Dosyayı seç, yüklemeyi beklemeden karşı tarafa oynasın.</p>
+          <button id="pickFile" class="main">Dosya seç</button>
+          <input id="file" type="file" accept="video/*,.mkv" hidden>
+        </div>
+      </div>
+    </div>
+
+    <p id="notice" role="status" hidden></p>
+    <button id="tap" class="main" hidden>Dokun ve izle</button>
+    <div id="faces"></div>
+    <p id="toast" role="status" hidden></p>
+  </section>
+
+  <aside id="side" hidden>
+    <div id="invite" hidden>
+      <h2>Davet et</h2>
+      <img id="qr" alt="Oda linkinin karekodu" width="200" height="200" hidden>
+      <p id="inviteState"></p>
+      <a id="whats" class="btn main" target="_blank" rel="noopener">WhatsApp'tan gönder</a>
+      <button id="copy">Linki kopyala</button>
+      <h3>Odadakiler</h3>
+      <ul id="peopleList"></ul>
+      <button id="lock" hidden>Odayı kilitle</button>
+    </div>
+    <div id="chat" hidden>
+      <h2>Sohbet</h2>
+      <div id="lines" aria-live="polite"></div>
+      <form id="sayForm">
+        <label for="say" class="sr">Mesaj</label>
+        <input id="say" maxlength="500" autocomplete="off" placeholder="Bir şey yaz">
+        <button class="main">Gönder</button>
+      </form>
+    </div>
+  </aside>
+  </div>
+
+  <footer id="bar" class="onair" hidden>
+    <button id="play" aria-label="Oynat veya duraklat">Duraklat</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Videoda konum">
+    <span id="clock"></span>
+    <label id="volBox">Ses <input id="vol" type="range" min="0" max="100" value="100"></label>
+    <label id="bufBox">Tampon
+      <select id="buffer">
+        <option value="auto">Otomatik</option>
+        <option value="200">En az gecikme</option>
+        <option value="1500">1,5 saniye</option>
+        <option value="4000">4 saniye, en sağlam</option>
+      </select>
+    </label>
+    <label id="qualBox">Kalite
+      <select id="quality">
+        <option value="auto" selected>Otomatik, en iyisi</option>
+        <option value="2160p60">4K 60 kare</option>
+        <option value="1440p60">1440p 60 kare</option>
+        <option value="1080p60">1080p 60 kare</option>
+        <option value="1080p30">1080p 30 kare</option>
+        <option value="720p60">720p 60 kare</option>
+        <option value="720p30">720p, zayıf internet</option>
+      </select>
+    </label>
+    <label id="soundBox"><input id="sound" type="checkbox" checked> Sesi gönder</label>
+    <span id="stats"></span>
+    <span id="reactions"></span>
+    <button id="swap">Kaynağı değiştir</button>
+    <button id="pip">Küçük pencere</button>
+    <button id="full">Tam ekran</button>
+    <button id="stop">Bitir</button>
+  </footer>
+  <p id="hint" role="status"></p>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "app": {
+    "subtitle": "Watch together",
+    "open": "Open the page",
+    "keepOpen": "Keep this window open while you watch; you can minimise it. Closing the app closes the room too.",
+    "starting": "Starting…",
+    "failed": "Couldn't start: {error}"
+  },
+  "status": {
+    "missing": "The page is open on this computer, but nobody can join yet.",
+    "installing": "Installing cloudflared, this can take a minute or two…",
+    "connecting": "Getting an internet address…",
+    "ready": "Ready. Open a room on the page and send the invite."
+  },
+  "tunnel": {
+    "need": "For others to join, Cloudflare's free cloudflared program is needed.",
+    "how": "Pressing Install downloads it with Microsoft's winget tool and accepts the program's terms of use. Windows may ask for permission.",
+    "install": "Install",
+    "failed": "Couldn't install: {error}"
+  },
+  "confirm": {
+    "body": "Someone is still in the room. Closing ends the stream and the room for everyone.",
+    "stay": "Keep it open",
+    "quit": "Close anyway"
+  },
+  "turn": {
+    "title": "If the picture doesn't reach some people",
+    "hint": "Some networks block direct connections. If you have a relay (TURN) server, enter it here.",
+    "urls": "Address",
+    "username": "Username",
+    "credential": "Password",
+    "save": "Save",
+    "saved": "Saved. It applies when people rejoin the room.",
+    "badAddress": "The address must start with turn: or turns:.",
+    "failed": "Couldn't save: {error}"
+  }
+}

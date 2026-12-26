@@ -1,0 +1,254 @@
+/* Catail NearRoom's window, dressed like the studio's other apps: the chosen cat's palette from
+   theme.css, soft surfaces, rounded boxes, paw cursors. */
+
+:root {
+  --bg: var(--surface);
+  --fg: var(--text);
+  --muted: var(--text-muted);
+  --card: var(--surface-raised);
+  --accent-fg: var(--accent-text);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  animation: rise-in var(--normal) var(--ease-out) both;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top__icon {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 3px 8px rgba(var(--shadow-rgb), 0.22));
+}
+
+.top h1 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* --- Where it stands --- */
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 600;
+}
+
+.state__dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f0a33e;
+  animation: breathe 1.6s var(--ease-in-out) infinite;
+}
+
+.state--ready .state__dot {
+  background: #22a35a;
+  animation: none;
+}
+
+.state--missing .state__dot {
+  background: var(--danger);
+  animation: none;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+/* --- Buttons --- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 600;
+  transition:
+    background var(--fast) var(--ease-out),
+    border-color var(--fast) var(--ease-out),
+    transform var(--fast) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--tint-300);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgba(var(--ring-rgb), 0.55);
+  outline-offset: 2px;
+}
+
+.btn--accent {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 2px 0 rgba(var(--shadow-rgb), 0.12);
+}
+
+.btn--accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+
+.btn--danger {
+  border-color: transparent;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn--big {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+/* --- Boxes --- */
+
+.box {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  line-height: 1.5;
+  animation: pop-in var(--normal) var(--ease-pop) both;
+}
+
+.box--warn {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.note--ok {
+  color: #1d8a4a;
+}
+
+.note--bad {
+  color: var(--danger);
+}
+
+/* --- Relay server --- */
+
+.turn summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.turn summary::-webkit-details-marker {
+  display: none;
+}
+
+.turn__chevron {
+  transition: transform var(--fast) var(--ease-out);
+}
+
+.turn[open] .turn__chevron {
+  transform: rotate(180deg);
+}
+
+.turn form {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.turn label {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.turn input {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+}
+
+.turn .btn {
+  justify-self: start;
+}

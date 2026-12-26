@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Catail NearRoom",
+  "version": "0.1.0",
+  "identifier": "com.catail.nearroom",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1460",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Catail NearRoom",
+        "width": 460,
+        "height": 600,
+        "minWidth": 380,
+        "minHeight": 460,
+        "center": true,
+        "backgroundColor": "#fff6fa"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Umut Uğraşan",
+    "shortDescription": "Birlikte izleme ve ekran paylaşımı",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Turkish",
+          "English"
+        ],
+        "startMenuFolder": "Catail Studio"
+      }
+    }
+  }
+}

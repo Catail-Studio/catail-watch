@@ -1,0 +1,37 @@
+{
+  "app": {
+    "subtitle": "Birlikte izleme",
+    "open": "Sayfayı aç",
+    "keepOpen": "İzlerken bu pencere açık kalsın, simge durumuna küçültebilirsin. Uygulamayı kapatınca oda da kapanır.",
+    "starting": "Başlatılıyor…",
+    "failed": "Başlatılamadı: {error}"
+  },
+  "status": {
+    "missing": "Sayfa bu bilgisayarda açık, ama henüz kimse katılamaz.",
+    "installing": "cloudflared kuruluyor, bir iki dakika sürebilir…",
+    "connecting": "İnternet adresi alınıyor…",
+    "ready": "Hazır. Sayfada oda aç ve daveti gönder."
+  },
+  "tunnel": {
+    "need": "Karşı tarafın odaya girebilmesi için Cloudflare'in ücretsiz cloudflared programı gerekiyor.",
+    "how": "Kur'a basarsan Microsoft'un winget aracıyla indirilir ve programın kullanım koşulları kabul edilir. Windows izin isteyebilir.",
+    "install": "Kur",
+    "failed": "Kurulamadı: {error}"
+  },
+  "confirm": {
+    "body": "Odada hâlâ biri var. Kapatırsan yayın ve oda herkes için biter.",
+    "stay": "Açık kalsın",
+    "quit": "Yine de kapat"
+  },
+  "turn": {
+    "title": "Görüntü bazı kişilere gitmiyorsa",
+    "hint": "Bazı ağlar doğrudan bağlantıyı engeller. Bir aktarma (TURN) sunucun varsa buraya yaz.",
+    "urls": "Adres",
+    "username": "Kullanıcı adı",
+    "credential": "Parola",
+    "save": "Kaydet",
+    "saved": "Kaydedildi. Odaya yeniden girince geçerli olur.",
+    "badAddress": "Adres turn: ya da turns: ile başlamalı.",
+    "failed": "Kaydedilemedi: {error}"
+  }
+}

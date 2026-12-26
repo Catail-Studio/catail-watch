@@ -1,0 +1,36 @@
+[package]
+name = "catail-nearroom"
+version = "0.1.0"
+description = "Watch together: smooth screen sharing in a private room"
+authors = ["Umut Uğraşan"]
+license = "MIT"
+edition = "2021"
+publish = false
+
+[lib]
+name = "catail_nearroom_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "process", "io-util", "sync", "time"] }
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+rand = "0.9"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.26"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "unwind"
