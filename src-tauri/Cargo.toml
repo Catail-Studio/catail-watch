@@ -1,6 +1,6 @@
 [package]
 name = "catail-nearroom"
-version = "0.1.0"
+version = "0.1.1"
 description = "Watch together: smooth screen sharing in a private room"
 authors = ["Umut Uğraşan"]
 license = "MIT"

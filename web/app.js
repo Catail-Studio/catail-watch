@@ -102,6 +102,16 @@ function onMessage(m) {
 const notice = text => { $('notice').textContent = text; $('notice').hidden = !text; };
 const hint = text => { if ($('hint').textContent !== text) $('hint').textContent = text; };
 const nameOf = id => people.find(p => p.id === id)?.name || (id === me ? 'Sen' : 'Misafir');
+// iPadOS presents itself as a Mac; its touch points give it away.
+const onPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+const hasRelay = () => ice.some(s => [s.urls].flat().some(u => /^turns?:/i.test(String(u))));
+/* When no direct link forms between two devices (often mobile data), say why and what helps.
+   There is no relay of ours: only the room's owner can add their own (TURN) in the app's window. */
+const noLink = who => hasRelay()
+  ? `${who} bağlanılamadı, tekrar deneniyor… Aktarma (TURN) sunucusunun adresini ve parolasını kontrol edin.`
+  : onPhone
+    ? `${who} bağlanılamadı: mobil internet çoğu zaman doğrudan bağlantıya izin vermez. Odayı açan bilgisayarla aynı Wi-Fi'ye bağlan. Olmazsa odayı açan kişi uygulamanın penceresinden kendi aktarma (TURN) sunucusunu girebilir.`
+    : `${who} bağlanılamadı: aradaki ağ doğrudan bağlantıya izin vermiyor. Aynı Wi-Fi'ye ya da başka bir internete geçmeyi deneyin. Olmazsa odayı açan kişi uygulamanın penceresinden kendi aktarma (TURN) sunucusunu girebilir.`;
 const isLocalHost = ['localhost', '127.0.0.1'].includes(location.hostname);
 const inviteUrl = () => {
   const base = publicUrl || (isLocalHost ? '' : location.origin);
@@ -409,6 +419,11 @@ async function serve(viewer, ch, caps) {
   const pc = newPc(), o = { pc, ch, n: rand(8), queue: [], caps };
   outs.set(key, o);
   pc.onicecandidate = e => { if (e.candidate) signal(viewer, { ch, n: o.n, ice: e.candidate, to: 'in' }); };
+  pc.onconnectionstatechange = () => {
+    if (outs.get(key) !== o) return;
+    if (pc.connectionState === 'failed') hint(noLink(`${nameOf(viewer)} kişisine görüntü gidemiyor;`).replace('; bağlanılamadı', ''));
+    else if (pc.connectionState === 'connected' && $('hint').textContent.includes(nameOf(viewer) + ' kişisine')) hint('');
+  };
   for (const track of stream.getTracks()) pc.addTransceiver(track, { direction: 'sendonly', streams: [stream] });
   if (ch === 'show') {
     const mine = await hwEncoders(), first = CODECS.find(c => mine.includes(c) && caps.dec?.includes(c)) || 'H264';
@@ -476,7 +491,7 @@ async function want() {
   signal(media.by, { want: 'show', caps: { dec, px: Math.round(Math.min(screen.width, screen.height) * devicePixelRatio) } });
   wantTimer = setTimeout(() => {
     if (ins.get('show')?.pc.connectionState === 'connected') return;
-    notice('Bağlantı kurulamadı, tekrar deneniyor… Sürekli olursa biriniz başka bir internete (örneğin telefonun interneti) geçin.');
+    notice(noLink('Yayına'));
     want();
   }, 12_000);
 }
@@ -609,7 +624,12 @@ function syncFaces() {
     else if (!ins.has('face:' + id) && tile.dataset.asked !== p.face.sid + (tile.dataset.tries || '')) {
       tile.dataset.asked = p.face.sid + (tile.dataset.tries || '');
       signal(id, { want: 'face' });
-      setTimeout(() => { if (tile.isConnected && ins.get('face:' + id)?.pc.connectionState !== 'connected') { closeIn('face:' + id); tile.dataset.tries = Date.now(); syncFaces(); } }, 10_000);
+      setTimeout(() => {
+        if (tile.isConnected && ins.get('face:' + id)?.pc.connectionState !== 'connected') {
+          closeIn('face:' + id); tile.dataset.tries = Date.now(); syncFaces();
+          hint(noLink(`${nameOf(id)} kişisinin kamerasına`));
+        }
+      }, 10_000);
     }
   }
 }
