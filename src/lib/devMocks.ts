@@ -19,7 +19,7 @@ export function installBrowserMocks() {
         case "studio_look":
           return { cat: null, language: null };
         case "install_tunnel":
-          await emit("nearroom://status", { port: 4780, tunnel: "installing", url: "", error: "" });
+          await emit("watch://status", { port: 4780, tunnel: "installing", url: "", error: "" });
           return null;
         default:
           return null;
@@ -27,5 +27,5 @@ export function installBrowserMocks() {
     },
     { shouldMockEvents: true },
   );
-  if (params.has("confirm")) setTimeout(() => void emit("nearroom://confirm-close", null), 300);
+  if (params.has("confirm")) setTimeout(() => void emit("watch://confirm-close", null), 300);
 }

@@ -1,4 +1,4 @@
-//! Catail NearRoom: watching together. Opening the app starts the room server and its public
+//! Catail Watch: watching together. Opening the app starts the room server and its public
 //! address, then takes the user straight to the page in their browser, where whole tabs can be
 //! shared with their sound. The small window shows the state and keeps it all running.
 
@@ -15,8 +15,8 @@ use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 use server::Hub;
 
 const PORT: u16 = 4780;
-const EVENT_STATUS: &str = "nearroom://status";
-const EVENT_CONFIRM: &str = "nearroom://confirm-close";
+const EVENT_STATUS: &str = "watch://status";
+const EVENT_CONFIRM: &str = "watch://confirm-close";
 
 #[derive(Serialize, Clone, Debug, Default)]
 #[serde(rename_all = "camelCase")]
@@ -108,7 +108,7 @@ fn announce() {
     .find(|p| !p.cat.is_empty())
     .unwrap_or_default();
     bridge::announce(&bridge::Presence {
-        app: bridge::NEARROOM.into(),
+        app: bridge::WATCH.into(),
         version: env!("CARGO_PKG_VERSION").into(),
         exe: std::env::current_exe()
             .map(|p| p.display().to_string())
@@ -120,7 +120,7 @@ fn announce() {
 }
 
 pub fn run() {
-    let _lock = bridge::hold_lock(bridge::NEARROOM);
+    let _lock = bridge::hold_lock(bridge::WATCH);
     tauri::Builder::default()
         // Opening it again takes the user back to the page.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
@@ -149,7 +149,7 @@ pub fn run() {
                         tauri::async_runtime::spawn(server::serve(listener, hub));
                         update(&app, |s| s.port = port);
                         start_tunnel(&app);
-                        if std::env::var_os("NEARROOM_NO_BROWSER").is_none() {
+                        if std::env::var_os("CATAIL_WATCH_NO_BROWSER").is_none() {
                             open_local(&app);
                         }
                     }
@@ -168,7 +168,7 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while running Catail NearRoom")
+        .expect("error while running Catail Watch")
         .run(|app, event| {
             if let tauri::RunEvent::Exit = event {
                 if let Some(task) = app

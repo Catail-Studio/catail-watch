@@ -1,4 +1,4 @@
-# Catail NearRoom
+# Catail Watch
 
 Birlikte izlemek için küçük bir Windows uygulaması. Aç, oda kur, linki gönder: ekranın ya da bir video karşı tarafta akıcı
 oynasın. Karşı tarafın hiçbir şey kurması gerekmez, linki tarayıcıda (telefonda da) açar.
@@ -22,7 +22,7 @@ oynasın. Karşı tarafın hiçbir şey kurması gerekmez, linki tarayıcıda (t
 
 ## Ağ ve gizlilik
 
-Stüdyonun öbür uygulamalarından farklı olarak NearRoom'un işi internet üzerinden çalışmak; neyin nereye gittiği:
+Stüdyonun öbür uygulamalarından farklı olarak Catail Watch'un işi internet üzerinden çalışmak; neyin nereye gittiği:
 
 - Oda sunucusu bu bilgisayarda çalışır (`127.0.0.1:4780`). Dışarıdan erişim Cloudflare'in ücretsiz `cloudflared` tüneliyle olur;
   adres her açılışta değişir. Sayfa, oda bilgisi ve sohbet bu tünelden geçer.
@@ -49,7 +49,7 @@ cargo clippy --all-targets -- -D warnings
 ```
 
 `npm run dev` durum penceresini tarayıcıda da açar; Tauri yokken komutlar `src/lib/devMocks.ts` ile örnek yanıt verir
-(`?missing` cloudflared yokken, `?confirm` kapatma sorusunu gösterir). `NEARROOM_NO_BROWSER=1` uygulamayı tarayıcıyı açmadan başlatır.
+(`?missing` cloudflared yokken, `?confirm` kapatma sorusunu gösterir). `CATAIL_WATCH_NO_BROWSER=1` uygulamayı tarayıcıyı açmadan başlatır.
 
 ## Yapı
 

@@ -25,7 +25,7 @@
   },
   "turn": {
     "title": "If the picture doesn't reach some people",
-    "hint": "Some networks, mobile data especially, don't let two devices connect directly. The picture then has to pass through a relay (TURN) server; if you have your own, enter it here. NearRoom has no relay server of its own.",
+    "hint": "Some networks, mobile data especially, don't let two devices connect directly. The picture then has to pass through a relay (TURN) server; if you have your own, enter it here. Catail Watch has no relay server of its own.",
     "urls": "Address",
     "username": "Username",
     "credential": "Password",

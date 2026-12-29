@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Catail NearRoom",
-  "version": "0.1.1",
-  "identifier": "com.catail.nearroom",
+  "productName": "Catail Watch",
+  "version": "0.2.0",
+  "identifier": "com.catail.watch",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1460",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Catail NearRoom",
+        "title": "Catail Watch",
         "width": 460,
         "height": 600,
         "minWidth": 380,
@@ -47,7 +47,8 @@
           "Turkish",
           "English"
         ],
-        "startMenuFolder": "Catail Studio"
+        "startMenuFolder": "Catail Studio",
+        "installerHooks": "./windows/hooks.nsh"
       }
     }
   }

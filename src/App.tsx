@@ -85,7 +85,7 @@ export function App() {
       <header className="top">
         <img className="top__icon" src={icon} alt="" />
         <div>
-          <h1>Catail NearRoom</h1>
+          <h1>Catail Watch</h1>
           <p className="muted">{t("app.subtitle")}</p>
         </div>
       </header>

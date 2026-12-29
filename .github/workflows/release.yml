@@ -42,12 +42,12 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: Catail NearRoom ${{ github.ref_name }}
+          releaseName: Catail Watch ${{ github.ref_name }}
           args: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && '--config src-tauri/tauri.signing.conf.json' || '' }}
           releaseBody: |
-            Kurulum için `Catail.NearRoom_..._x64-setup.exe` dosyasını indirip çalıştırın. Windows 10 ve 11, 64 bit.
+            Kurulum için `Catail.Watch_..._x64-setup.exe` dosyasını indirip çalıştırın. Windows 10 ve 11, 64 bit.
             Kurulum dosyası henüz kod imzalı değil; Windows SmartScreen uyarırsa "Ek bilgi" → "Yine de çalıştır".
 
-            To install, download and run `Catail.NearRoom_..._x64-setup.exe`. Windows 10 and 11, 64-bit.
+            To install, download and run `Catail.Watch_..._x64-setup.exe`. Windows 10 and 11, 64-bit.
           releaseDraft: false
           prerelease: false

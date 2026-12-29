@@ -451,8 +451,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "catail-nearroom"
-version = "0.1.1"
+name = "catail-watch"
+version = "0.2.0"
 dependencies = [
  "axum",
  "futures-util",

@@ -10,10 +10,30 @@ use crate::server::Turn;
 use crate::{open_local, start_tunnel, tunnel, update, App, Status};
 
 pub fn turn_file(app: &AppHandle) -> Option<PathBuf> {
-    app.path()
-        .app_config_dir()
-        .ok()
-        .map(|d| d.join("turn.json"))
+    let file = app.path().app_config_dir().ok()?.join("turn.json");
+    carry_over(&file);
+    Some(file)
+}
+
+/// The app was called Catail NearRoom up to 0.1.1, with its settings under `com.catail.nearroom`;
+/// a relay server saved there is brought over once.
+fn carry_over(file: &std::path::Path) {
+    if file.exists() {
+        return;
+    }
+    let Some(old) = file
+        .parent()
+        .and_then(|d| d.parent())
+        .map(|d| d.join("com.catail.nearroom").join("turn.json"))
+    else {
+        return;
+    };
+    if old.is_file() {
+        if let Some(dir) = file.parent() {
+            let _ = std::fs::create_dir_all(dir);
+        }
+        let _ = std::fs::copy(old, file);
+    }
 }
 
 #[tauri::command]

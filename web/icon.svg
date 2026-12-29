@@ -5,6 +5,6 @@
 <path clip-path="url(#c)" d="M0 600Q200 860 700 1024H0z" fill="#7a2a20" opacity=".75"/>
 <rect x="14" y="14" width="996" height="996" rx="236" fill="none" stroke="#ff8059" stroke-width="16"/>
 <path d="M300 560V280q0-44 44-44h470q44 0 44 44v290q0 44-44 44h-60" fill="none" stroke="url(#o)" stroke-width="38" stroke-linecap="round"/>
-<path d="M232 640l62-300h84l92 172 36-172h84l-62 300h-84l-92-172-36 172z" fill="#fff0e4" transform="translate(28 -20)"/>
+<path d="M294 340L372 340L367 520L442 340L502 340L497 520L566 340L644 340L520 640L444 640L446 465L376 640L300 640z" fill="#fff0e4" transform="translate(20 -20)"/>
 <path d="M318 850V752l-22-74 66 34q34-10 68 0l66-34-22 74v98zM574 850V752l-22-74 66 34q34-10 68 0l66-34-22 74v98z" fill="url(#o)"/>
 </svg>

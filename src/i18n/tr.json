@@ -25,7 +25,7 @@
   },
   "turn": {
     "title": "Görüntü bazı kişilere gitmiyorsa",
-    "hint": "Bazı ağlar, özellikle mobil internet, iki cihazın doğrudan bağlanmasına izin vermez. O zaman görüntü bir aktarma (TURN) sunucusundan geçmeli; kendi sunucun varsa buraya yaz. NearRoom'un kendi aktarma sunucusu yoktur.",
+    "hint": "Bazı ağlar, özellikle mobil internet, iki cihazın doğrudan bağlanmasına izin vermez. O zaman görüntü bir aktarma (TURN) sunucusundan geçmeli; kendi sunucun varsa buraya yaz. Catail Watch'un kendi aktarma sunucusu yoktur.",
     "urls": "Adres",
     "username": "Kullanıcı adı",
     "credential": "Parola",

@@ -17,11 +17,11 @@ if (code) {
   $('homeText').textContent = 'Odaya gir, video sende de aynı anda oynasın.';
   $('enter').textContent = 'Odaya gir';
 }
-$('name').value = stored('nearroom.name');
+$('name').value = stored('watch.name');
 $('door').onsubmit = e => {
   e.preventDefault();
   if (!code) { code = rand(10); history.replaceState(null, '', '/o/' + code); }
-  stored('nearroom.name', $('name').value.trim());
+  stored('watch.name', $('name').value.trim());
   $('enter').disabled = true;
   $('homeError').textContent = '';
   connect();
@@ -124,7 +124,7 @@ function showInvite() {
   $('whats').toggleAttribute('aria-disabled', !url);
   if (url) $('whats').href = 'https://wa.me/?text=' + encodeURIComponent('Gel birlikte izleyelim: ' + url);
   else $('whats').removeAttribute('href');
-  $('inviteState').textContent = url ? 'Telefonun kamerasıyla okut ya da linki gönder.' : 'İnternet adresi hazırlanıyor. NearRoom penceresinden durumu görebilirsin.';
+  $('inviteState').textContent = url ? 'Telefonun kamerasıyla okut ya da linki gönder.' : 'İnternet adresi hazırlanıyor. Catail Watch penceresinden durumu görebilirsin.';
   $('qr').hidden = !publicUrl;
   if (publicUrl) $('qr').src = '/qr/' + code + '?' + encodeURIComponent(publicUrl);
 }
@@ -477,7 +477,7 @@ function addFmtp(sdp, codecRe, extra) {
 }
 // Tarayıcı normalde 0,3 Mbps ile başlayıp yavaş yavaş açılır; son ölçülen hıza yakın başlat.
 function startKbps() {
-  const last = Number(stored('nearroom.kbps'));
+  const last = Number(stored('watch.kbps'));
   return Math.round(Math.min(quality().kbps, last ? Math.min(12000, Math.max(1500, last * 0.8)) : 5000));
 }
 
@@ -663,7 +663,7 @@ async function measure() {
   const mbps = Math.max(0, (bytes - last.bytes) * 8 / (s.timestamp - last.at) / 1000);
   $('stats').textContent = `${s.frameHeight || 0}p, ${num(s.framesPerSecond || 0, 0)} kare/sn, ${num(mbps)} Mbps${codecs[s.codecId] ? ', ' + codecs[s.codecId] : ''}`;
   if (mine) {
-    if (avail > 1e6) stored('nearroom.kbps', String(Math.round(avail / 1000)));
+    if (avail > 1e6) stored('watch.kbps', String(Math.round(avail / 1000)));
     // İlk saniyelerde tarayıcı hızı ölçer; ancak kalıcı sorunda karar ver.
     const why = s.qualityLimitationReason;
     pc.slow = why === 'cpu' || (src?.framesPerSecond > 20 && s.framesPerSecond < src.framesPerSecond * 0.6) ? (pc.slow || 0) + 1 : 0;

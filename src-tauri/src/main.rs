@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    catail_nearroom_lib::run();
+    catail_watch_lib::run();
 }

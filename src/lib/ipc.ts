@@ -1,4 +1,4 @@
-// Catail NearRoom's Rust side (src-tauri/src/commands.rs).
+// Catail Watch's Rust side (src-tauri/src/commands.rs).
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
@@ -25,6 +25,6 @@ export const quit = () => invoke<void>("quit");
 export const studioLook = () => invoke<Look>("studio_look");
 
 export const onStatus = (handler: (s: Status) => void): Promise<UnlistenFn> =>
-  listen<Status>("nearroom://status", (e) => handler(e.payload));
+  listen<Status>("watch://status", (e) => handler(e.payload));
 export const onConfirmClose = (handler: () => void): Promise<UnlistenFn> =>
-  listen("nearroom://confirm-close", () => handler());
+  listen("watch://confirm-close", () => handler());

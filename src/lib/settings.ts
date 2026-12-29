@@ -5,7 +5,7 @@ import { systemLanguage, type Lang } from "../i18n";
 
 export type Settings = { cat: CatTheme; lang: Lang };
 
-const KEY = "catail.nearroom.settings.v1";
+const KEY = "catail.watch.settings.v1";
 
 export function load(): Settings {
   try {
