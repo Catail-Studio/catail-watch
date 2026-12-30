@@ -133,7 +133,7 @@ function showInvite() {
   $('whats').toggleAttribute('aria-disabled', !url);
   if (url) $('whats').href = 'https://wa.me/?text=' + encodeURIComponent('Gel birlikte izleyelim: ' + url);
   else $('whats').removeAttribute('href');
-  $('inviteState').textContent = url ? 'Telefonun kamerasıyla okut ya da linki gönder.' : 'İnternet adresi hazırlanıyor. Catail Watch penceresinden durumu görebilirsin.';
+  $('inviteState').textContent = url ? 'Telefonun kamerasıyla okut ya da linki gönder.' : 'İnternet adresi hazırlanıyor, birkaç dakika sürebilir. Hazır olunca link ve karekod burada çıkar.';
   $('qr').hidden = !publicUrl;
   if (publicUrl) $('qr').src = '/qr/' + code + '?' + encodeURIComponent(publicUrl);
 }

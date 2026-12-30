@@ -11,7 +11,7 @@
   "status": {
     "missing": "Oda bu bilgisayarda açık, ama henüz kimse katılamaz.",
     "installing": "cloudflared kuruluyor, bir iki dakika sürebilir…",
-    "connecting": "İnternet adresi alınıyor…",
+    "connecting": "İnternet adresi hazırlanıyor. Cloudflare bunu birkaç dakikada yayına alır; hazır olunca davet linki çıkar.",
     "ready": "Hazır. Odayı aç ve daveti gönder."
   },
   "tunnel": {

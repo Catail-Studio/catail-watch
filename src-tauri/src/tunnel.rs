@@ -79,9 +79,24 @@ fn address_in(line: &str) -> Option<String> {
     ok.then(|| url.to_string())
 }
 
+/// Waits until the address can be looked up on the internet. Cloudflare can take several
+/// minutes to publish it after the tunnel connects (about seven and a half when measured); a
+/// phone that asks earlier is told it doesn't exist and its network remembers that answer for
+/// a while, so the invite waits for this. Gives up after fifteen minutes and shows it anyway.
+async fn reachable(url: &str) {
+    let host = url.trim_start_matches("https://");
+    for _ in 0..450 {
+        tokio::time::sleep(Duration::from_secs(2)).await;
+        if tokio::net::lookup_host((host, 443)).await.is_ok() {
+            return;
+        }
+    }
+}
+
 /// Keeps a tunnel to `port` open for as long as the app runs, reporting each new address
-/// (`Some`) and each loss (`None`).
-pub async fn keep(port: u16, report: impl Fn(Option<String>)) {
+/// (`Some`) once it can be reached, and each loss (`None`).
+pub async fn keep(port: u16, report: impl Fn(Option<String>) + Send + Sync + 'static) {
+    let report = std::sync::Arc::new(report);
     let mut wait = 2;
     loop {
         let Some(exe) = find() else { return };
@@ -99,6 +114,7 @@ pub async fn keep(port: u16, report: impl Fn(Option<String>)) {
             .stderr(Stdio::piped())
             .spawn();
         if let Ok(mut child) = child {
+            let mut announce = None;
             if let Some(err) = child.stderr.take() {
                 let mut lines = BufReader::new(err).lines();
                 let mut url = None;
@@ -106,11 +122,20 @@ pub async fn keep(port: u16, report: impl Fn(Option<String>)) {
                     if url.is_none() {
                         url = address_in(&line);
                     }
-                    if line.contains("Registered tunnel connection") && url.is_some() {
-                        report(url.clone());
-                        wait = 2;
+                    if announce.is_none() && line.contains("Registered tunnel connection") {
+                        if let Some(url) = url.clone() {
+                            let report = report.clone();
+                            announce = Some(tokio::spawn(async move {
+                                reachable(&url).await;
+                                report(Some(url));
+                            }));
+                            wait = 2;
+                        }
                     }
                 }
+            }
+            if let Some(announce) = announce {
+                announce.abort();
             }
             let _ = child.wait().await;
         }
