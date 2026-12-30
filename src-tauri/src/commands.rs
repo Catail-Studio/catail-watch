@@ -7,7 +7,7 @@ use tauri::{AppHandle, Manager, State};
 
 use crate::bridge;
 use crate::server::Turn;
-use crate::{open_local, start_tunnel, tunnel, update, App, Status};
+use crate::{show_room, start_tunnel, tunnel, update, App, Status};
 
 pub fn turn_file(app: &AppHandle) -> Option<PathBuf> {
     let file = app.path().app_config_dir().ok()?.join("turn.json");
@@ -43,7 +43,12 @@ pub fn status(state: State<App>) -> Status {
 
 #[tauri::command]
 pub fn open_page(app: AppHandle) {
-    open_local(&app);
+    show_room(&app);
+}
+
+#[tauri::command]
+pub fn open_browser(app: AppHandle) {
+    crate::open_browser(&app);
 }
 
 #[tauri::command]

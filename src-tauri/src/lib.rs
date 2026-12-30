@@ -1,6 +1,7 @@
 //! Catail Watch: watching together. Opening the app starts the room server and its public
-//! address, then takes the user straight to the page in their browser, where whole tabs can be
-//! shared with their sound. The small window shows the state and keeps it all running.
+//! address, then opens the room in a window of its own. The same page can be opened in the
+//! browser too, where a single tab can be shared with its sound. The small window shows the
+//! state and keeps it all running.
 
 mod bridge;
 mod commands;
@@ -10,13 +11,15 @@ mod tunnel;
 use std::sync::Mutex;
 
 use serde::Serialize;
-use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+use tauri::webview::NewWindowResponse;
+use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 
 use server::Hub;
 
 const PORT: u16 = 4780;
 const EVENT_STATUS: &str = "watch://status";
 const EVENT_CONFIRM: &str = "watch://confirm-close";
+const ROOM: &str = "room";
 
 #[derive(Serialize, Clone, Debug, Default)]
 #[serde(rename_all = "camelCase")]
@@ -49,15 +52,69 @@ fn open(url: &str) {
         .spawn();
 }
 
-pub fn open_local(app: &AppHandle) {
-    let port = app
-        .state::<App>()
+fn port(app: &AppHandle) -> u16 {
+    app.state::<App>()
         .status
         .lock()
         .map(|s| s.port)
-        .unwrap_or(0);
+        .unwrap_or(0)
+}
+
+/// The room page in the user's browser, for sharing a single tab with its sound.
+pub fn open_browser(app: &AppHandle) {
+    let port = port(app);
     if port != 0 {
         open(&format!("http://localhost:{port}/"));
+    }
+}
+
+/// Only the room's own pages stay in its window; anything else goes to the browser.
+fn is_room_page(url: &tauri::Url, port: u16) -> bool {
+    url.scheme() == "http"
+        && matches!(url.host_str(), Some("localhost" | "127.0.0.1"))
+        && url.port() == Some(port)
+}
+
+/// The room, in a window of its own: brought forward if it's already open.
+pub fn show_room(app: &AppHandle) {
+    if let Some(window) = app.get_webview_window(ROOM) {
+        let _ = window.unminimize();
+        let _ = window.show();
+        let _ = window.set_focus();
+        return;
+    }
+    let port = port(app);
+    if port == 0 {
+        return;
+    }
+    let Ok(url) = format!("http://localhost:{port}/").parse() else {
+        return;
+    };
+    let built = WebviewWindowBuilder::new(app, ROOM, WebviewUrl::External(url))
+        .title("Catail Watch")
+        .inner_size(1180.0, 760.0)
+        .min_inner_size(640.0, 480.0)
+        .center()
+        .background_color(tauri::window::Color(74, 13, 32, 255))
+        .on_navigation(move |url| {
+            let stay = is_room_page(url, port);
+            if !stay && matches!(url.scheme(), "http" | "https") {
+                open(url.as_str());
+            }
+            stay
+        })
+        // Links that open a new window (an invite on WhatsApp, the room in the browser).
+        .on_new_window(|url, _| {
+            if matches!(url.scheme(), "http" | "https") {
+                open(url.as_str());
+            }
+            NewWindowResponse::Deny
+        })
+        .build();
+    if let Err(e) = built {
+        // Without its own window the room still works in the browser.
+        eprintln!("room window: {e}");
+        open_browser(app);
     }
 }
 
@@ -124,12 +181,13 @@ pub fn run() {
     tauri::Builder::default()
         // Opening it again takes the user back to the page.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            open_local(app)
+            show_room(app)
         }))
         .manage(App::default())
         .invoke_handler(tauri::generate_handler![
             commands::status,
             commands::open_page,
+            commands::open_browser,
             commands::install_tunnel,
             commands::get_turn,
             commands::save_turn,
@@ -149,8 +207,8 @@ pub fn run() {
                         tauri::async_runtime::spawn(server::serve(listener, hub));
                         update(&app, |s| s.port = port);
                         start_tunnel(&app);
-                        if std::env::var_os("CATAIL_WATCH_NO_BROWSER").is_none() {
-                            open_local(&app);
+                        if std::env::var_os("CATAIL_WATCH_NO_ROOM").is_none() {
+                            show_room(&app);
                         }
                     }
                     Err(e) => update(&app, |s| s.error = e.to_string()),
@@ -160,8 +218,9 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
-                // Closing ends the room for everyone, so ask while someone is in it.
-                if window.state::<App>().hub.people() > 0 {
+                // Closing the small window ends the room for everyone, so ask while someone is
+                // in it. The room's own window just closes; the room keeps running.
+                if window.label() != ROOM && window.state::<App>().hub.people() > 0 {
                     api.prevent_close();
                     let _ = window.emit(EVENT_CONFIRM, ());
                 }

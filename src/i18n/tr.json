@@ -1,16 +1,18 @@
 {
   "app": {
     "subtitle": "Birlikte izleme",
-    "open": "Sayfayı aç",
+    "open": "Odayı aç",
+    "browser": "Tarayıcıda aç",
+    "browserHint": "Bir sekmeyi sesiyle paylaşmak istersen odayı tarayıcıda aç.",
     "keepOpen": "İzlerken bu pencere açık kalsın, simge durumuna küçültebilirsin. Uygulamayı kapatınca oda da kapanır.",
     "starting": "Başlatılıyor…",
     "failed": "Başlatılamadı: {error}"
   },
   "status": {
-    "missing": "Sayfa bu bilgisayarda açık, ama henüz kimse katılamaz.",
+    "missing": "Oda bu bilgisayarda açık, ama henüz kimse katılamaz.",
     "installing": "cloudflared kuruluyor, bir iki dakika sürebilir…",
     "connecting": "İnternet adresi alınıyor…",
-    "ready": "Hazır. Sayfada oda aç ve daveti gönder."
+    "ready": "Hazır. Odayı aç ve daveti gönder."
   },
   "tunnel": {
     "need": "Karşı tarafın odaya girebilmesi için Cloudflare'in ücretsiz cloudflared programı gerekiyor.",

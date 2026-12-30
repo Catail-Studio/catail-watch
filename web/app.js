@@ -7,6 +7,15 @@ const stored = (key, value) => {
 };
 
 let code = location.pathname.match(/^\/o\/([a-z0-9]{6,20})$/)?.[1] || '';
+// Inside the Catail Watch app's own window (not a browser).
+const inApp = !!window.__TAURI_INTERNALS__;
+// The app hands the room over to the browser with the seat's key, so it stays the same person.
+const handover = new URLSearchParams(location.hash.slice(1));
+if (code && /^[a-z0-9]{16,64}$/.test(handover.get('k') || '')) {
+  sessionStorage.setItem('koltuk', handover.get('k'));
+  if (handover.has('n')) stored('watch.name', handover.get('n').slice(0, 24));
+  history.replaceState(null, '', location.pathname);
+} else handover.delete('k');
 let ws, me = '', people = [], locked = false, media = null, ice = [], publicUrl = '', clockOffset = 0, bestRtt = Infinity;
 let shownSid = '';
 let player = null, lastCmd = 0, lastPlay = 0, lastSeek = 0, stalledMe = false, stallTimer, dragging = false, triedSince = 0;
@@ -51,7 +60,7 @@ function connect() {
   sock.onclose = e => {
     clearInterval(pinger);
     if (sock !== ws || sock.refused) return;
-    if (e.code === 4001) return leaveRoom('Bu oda başka bir sekmede açıldı.');
+    if (e.code === 4001) return leaveRoom(inApp ? 'Oda tarayıcında açıldı. Bu pencereyi kapatabilirsin.' : 'Bu oda başka bir sekmede açıldı.');
     if (e.code === 4003) return leaveRoom(REFUSED.kicked);
     if (me) hint('Sunucu bağlantısı koptu, yeniden bağlanılıyor…');
     else $('homeError').textContent = 'Sunucuya ulaşılamıyor, tekrar deneniyor…';
@@ -208,6 +217,22 @@ if (!canShare) {
   $('screenHelp').textContent = 'Telefon tarayıcıları ekran paylaşamıyor. Paylaşan kişi bilgisayardan girsin, sen buradan izleyebilirsin.';
 }
 
+/* ---------- uygulama penceresi ---------- */
+// The app's window has no tabs, so a single tab with its sound is shared from the browser.
+const browserLink = () => {
+  const q = new URLSearchParams({ k: secretKey(), n: $('name').value.trim() });
+  return `${location.origin}/o/${code}#${q}`;
+};
+if (inApp) {
+  $('screenHelp').innerHTML = 'Bir pencereyi ya da ekranının tamamını paylaşabilirsin. Sesin de gitmesi için açılan pencerede <b>Sistem sesiyle paylaş</b>ı aç. Sadece bir sekmeyi sesiyle paylaşmak için odayı <a id="toBrowserHelp" href="#" target="_blank">tarayıcıda aç</a>.';
+  $('toBrowser').hidden = false;
+  for (const a of [$('toBrowser'), $('toBrowserHelp')]) a.onclick = () => { a.href = browserLink(); };
+  // The video fills the window; the window fills the screen.
+  document.addEventListener('fullscreenchange', () => {
+    window.__TAURI_INTERNALS__.invoke('plugin:window|set_fullscreen', { label: 'room', value: !!document.fullscreenElement }).catch(() => {});
+  });
+}
+
 function applyMedia(next) {
   media = next;
   const sid = next?.sid || '';
@@ -342,9 +367,11 @@ const newPc = () => new RTCPeerConnection({ iceServers: ice, bundlePolicy: 'max-
 const capture = () => navigator.mediaDevices.getDisplayMedia({
   video: { displaySurface: 'browser', height: { max: Math.max(1080, quality().h) }, frameRate: { ideal: quality().fps, max: 60 } },
   // Konuşma için ayarlanmış filtreler film sesini bozar, hepsi kapalı.
-  audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, sampleRate: 48000, suppressLocalAudioPlayback: false },
-  // Tüm bilgisayar sesi alınırsa görüntülü konuşmadaki kişi kendi sesini duyar.
-  systemAudio: 'exclude', surfaceSwitching: 'include', selfBrowserSurface: 'exclude',
+  // restrictOwnAudio: uygulamada bilgisayar sesi alınırken odadakilerin sesi geri gitmesin.
+  audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, sampleRate: 48000, suppressLocalAudioPlayback: false, restrictOwnAudio: inApp },
+  // Tarayıcıda sekme sesi yeter; tüm bilgisayar sesi alınırsa görüntülü konuşmadaki kişi kendi
+  // sesini duyar. Uygulamanın penceresinde sekme yok, ses ancak bilgisayar sesinden gelir.
+  systemAudio: inApp ? 'include' : 'exclude', surfaceSwitching: 'include', selfBrowserSurface: 'exclude',
 });
 $('shareScreen').onclick = $('swap').onclick = async () => {
   try { startLocal(await capture(), 'screen'); }
@@ -403,7 +430,7 @@ function mountMine() {
       hint(surface && surface !== 'browser'
         ? 'Şu an ses gitmiyor. "Kaynağı değiştir"e bas ve "Sekme" bölümünden videonun sekmesini seç.'
         : 'Şu an ses gitmiyor. "Kaynağı değiştir"e bas ve "Sekme sesini de paylaş" seçeneğini aç.');
-    } else hint('En net görüntü için videoyu kendi sekmesinde tam ekran yap.');
+    } else hint(inApp ? 'En net görüntü için videoyu kendi penceresinde tam ekran yap.' : 'En net görüntü için videoyu kendi sekmesinde tam ekran yap.');
   } else {
     v.controls = true;
     v.play().catch(() => {});
@@ -848,3 +875,6 @@ $('play').onclick = () => { if (media) control(isSync(media) ? { playing: !media
 $('seek').oninput = () => { dragging = true; if (player) $('clock').textContent = `${fmt($('seek').value / 1000 * player.dur())} / ${fmt(player.dur())}`; };
 $('seek').onchange = () => { dragging = false; if (player?.dur()) { lastSeek = 0; control({ time: $('seek').value / 1000 * player.dur() }); } };
 addEventListener('beforeunload', e => { if (local && outs.size) e.preventDefault(); });
+
+// Opened from the app's window: straight back into the same seat.
+if (handover.has('k')) $('door').requestSubmit();

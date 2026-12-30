@@ -1,16 +1,18 @@
 {
   "app": {
     "subtitle": "Watch together",
-    "open": "Open the page",
+    "open": "Open the room",
+    "browser": "Open in the browser",
+    "browserHint": "To share a single tab with its sound, open the room in your browser.",
     "keepOpen": "Keep this window open while you watch; you can minimise it. Closing the app closes the room too.",
     "starting": "Starting…",
     "failed": "Couldn't start: {error}"
   },
   "status": {
-    "missing": "The page is open on this computer, but nobody can join yet.",
+    "missing": "The room is open on this computer, but nobody can join yet.",
     "installing": "Installing cloudflared, this can take a minute or two…",
     "connecting": "Getting an internet address…",
-    "ready": "Ready. Open a room on the page and send the invite."
+    "ready": "Ready. Open the room and send the invite."
   },
   "tunnel": {
     "need": "For others to join, Cloudflare's free cloudflared program is needed.",

@@ -49,7 +49,7 @@ cargo clippy --all-targets -- -D warnings
 ```
 
 `npm run dev` durum penceresini tarayıcıda da açar; Tauri yokken komutlar `src/lib/devMocks.ts` ile örnek yanıt verir
-(`?missing` cloudflared yokken, `?confirm` kapatma sorusunu gösterir). `CATAIL_WATCH_NO_BROWSER=1` uygulamayı tarayıcıyı açmadan başlatır.
+(`?missing` cloudflared yokken, `?confirm` kapatma sorusunu gösterir). `CATAIL_WATCH_NO_ROOM=1` uygulamayı oda penceresini açmadan başlatır.
 
 ## Yapı
 

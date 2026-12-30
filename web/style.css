@@ -40,6 +40,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px max(
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .way{background:var(--velvet);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .way p{color:var(--soft);flex:1}
+.way p a{color:var(--light);font-weight:700;text-underline-offset:3px}
 .way input{min-height:44px;width:100%;padding:8px 12px;border-radius:10px;border:2px solid #a4506a;background:var(--night)}
 @media(max-width:820px){.ways{grid-template-columns:minmax(0,1fr)}.way p{flex:none}#pick{align-self:start}}
 #notice{position:relative;z-index:2;align-self:start;justify-self:center;margin:14px;padding:10px 16px;border-radius:10px;background:#1d060ee6;text-align:center;pointer-events:none}

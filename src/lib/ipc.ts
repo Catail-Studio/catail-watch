@@ -18,6 +18,7 @@ export type Look = { cat: string | null; language: string | null };
 
 export const status = () => invoke<Status>("status");
 export const openPage = () => invoke<void>("open_page");
+export const openBrowser = () => invoke<void>("open_browser");
 export const installTunnel = () => invoke<void>("install_tunnel");
 export const getTurn = () => invoke<Turn>("get_turn");
 export const saveTurn = (turn: Turn) => invoke<void>("save_turn", { turn });

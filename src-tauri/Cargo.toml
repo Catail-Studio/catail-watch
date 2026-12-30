@@ -1,6 +1,6 @@
 [package]
 name = "catail-watch"
-version = "0.2.0"
+version = "0.2.1"
 description = "Watch together: smooth screen sharing in a private room"
 authors = ["Umut Uğraşan"]
 license = "MIT"

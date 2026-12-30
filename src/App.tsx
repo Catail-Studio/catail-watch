@@ -1,6 +1,7 @@
-// The small status window: is the room reachable, open the page, install cloudflared, a relay
-// server for difficult networks, and a question before closing a room someone is in.
-import { ChevronDown, ExternalLink } from "lucide-react";
+// The small status window: is the room reachable, open the room (in its own window or the
+// browser), install cloudflared, a relay server for difficult networks, and a question before
+// closing a room someone is in.
+import { ChevronDown, ExternalLink, Tv } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import icon from "./assets/icon.png";
 import { translate } from "./i18n";
@@ -96,7 +97,10 @@ export function App() {
       </p>
 
       <button className="btn btn--accent btn--big" disabled={!status.port} onClick={() => void ipc.openPage()}>
-        <ExternalLink size={17} /> {t("app.open")}
+        <Tv size={17} /> {t("app.open")}
+      </button>
+      <button className="btn" disabled={!status.port} title={t("app.browserHint")} onClick={() => void ipc.openBrowser()}>
+        <ExternalLink size={16} /> {t("app.browser")}
       </button>
 
       {needsTunnel && (
